@@ -38,10 +38,16 @@ Sustained in: the asymmetric studio masthead (hairline rule + live spec readout)
 - **Error state**: Inline messages below the upload dropzone (non-image or unreadable file) and below the number input (attempting export with empty content).
 
 ## 5. Layout
-- CSS Grid (`grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.38fr)` on desktop `>= 860px`), contained within `max-width: 1280px`.
-- Asymmetric left-aligned masthead (no centered hero).
+- CSS Grid (`grid-template-columns: minmax(320px, 0.94fr) minmax(0, 1.36fr)` on desktop `>= 860px`), contained within `max-width: 1280px`.
+- Asymmetric left-aligned masthead on desktop; slim single-row header on iPhone (`<= 860px`).
+- **iPhone-first Mobile Workbench (`<= 860px`)**:
+  - Sticky live proofing artboard pinned at the top (`max-height: 27dvh`) so edits reflect instantaneously above the thumb without scrolling.
+  - iOS-style 3-tab segmented control (`Số & Nền`, `Khung ảnh`, `Màu & Chữ`) keeps all tools one tap away with zero vertical clutter.
+  - Fixed translucent bottom export dock respecting `env(safe-area-inset-bottom)` with native iOS Share Sheet (`navigator.share` for Save to Photos / Zalo / Facebook), JPG, and PNG export.
+  - Fullscreen lightbox preview enabling iOS long-press "Save to Photos" and inspection at full clarity.
+  - All editable inputs enforce `font-size: 16px` (`1rem`) to prevent iOS Safari auto-zoom, with `viewport-fit=cover` and `touch-action: manipulation`.
 - Full viewport height via `min-height: 100dvh` (never `100vh`).
-- Single-column collapse below `860px` (`< 768px` guaranteed), zero horizontal overflow at `320px`.
+- Zero horizontal overflow down to `320px`.
 - Zooming enabled (`viewport` meta without `user-scalable=no`).
 
 ## 6. Motion
