@@ -2,314 +2,1558 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Tạo Ảnh Số Đẹp - Chuẩn Social</title>
-  <!-- Tải font bo tròn dày giống ảnh mẫu -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tạo Ảnh Số Đẹp — Xưởng Canh Bản Chuẩn Social</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Nunito:wght@900&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --primary: #0f172a;
-      --accent: #2563eb;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
+      --bg-page: #f8f8fa;
+      --bg-surface: #ffffff;
+      --bg-mat: #ececef;
+      --border-hairline: #dcdce2;
+      --border-strong: #c4c4cc;
+      --ink-primary: #18181b;
+      --ink-secondary: #52525b;
+      --ink-muted: #71717a;
+      --accent: #c8322b;
+      --accent-hover: #a92620;
+      --accent-tint: #fdf2f1;
+      --error: #b91c1c;
+      --shadow-surface: 0 1px 2px rgba(24, 24, 27, 0.04), 0 8px 24px rgba(24, 24, 27, 0.04);
+      --shadow-proof: 0 14px 36px rgba(24, 24, 27, 0.14);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-ui: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
-      margin: 0; padding: 16px; background: var(--bg); color: var(--primary);
-      display: flex; justify-content: center;
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-ui);
+      font-size: 1rem;
+      line-height: 1.55;
+      overflow-x: hidden;
     }
-    .app-container {
-      width: 100%; max-width: 960px; display: grid;
-      grid-template-columns: 1fr 1.2fr; gap: 20px;
+
+    .studio-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: clamp(1rem, 2.4vw, 2rem);
+      display: grid;
+      gap: clamp(1rem, 2vw, 1.5rem);
     }
-    @media (max-width: 768px) {
-      .app-container { grid-template-columns: 1fr; }
+
+    /* Asymmetric left-aligned masthead */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-hairline);
     }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+
+    .masthead-title-wrap {
+      display: grid;
+      gap: 0.25rem;
+      min-width: 0;
     }
-    h2 { margin: 0 0 16px; font-size: 18px; font-weight: 700; }
-    .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #475569; }
-    input[type="text"], select {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 15px; outline: none; transition: 0.2s;
+
+    .masthead-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
     }
-    input[type="text"]:focus, select:focus { border-color: var(--accent); }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .color-row { display: flex; align-items: center; gap: 8px; }
+
+    .masthead-kicker::before {
+      content: "";
+      width: 14px;
+      height: 2px;
+      background-color: var(--accent);
+      display: inline-block;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--ink-primary);
+    }
+
+    .masthead-sub {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+      max-width: 60ch;
+    }
+
+    .masthead-spec {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.45rem 0.75rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .spec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Main asymmetric workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(310px, 0.92fr) minmax(0, 1.38fr);
+      gap: clamp(1rem, 2.2vw, 1.75rem);
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .workbench {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Left control rail: divider-driven studio surface */
+    .control-rail {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-surface);
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .control-section {
+      padding: 1.125rem 1.25rem;
+      display: grid;
+      gap: 0.875rem;
+    }
+
+    .control-section + .control-section {
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    label,
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .field-helper {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .field-error {
+      margin: 0;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--error);
+      display: none;
+    }
+
+    .field-error.is-visible {
+      display: block;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.5;
+      resize: vertical;
+      transition: border-color 160ms var(--ease-studio);
+    }
+
+    textarea:hover {
+      border-color: var(--border-strong);
+    }
+
+    textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+
+    /* Dropzone for background upload */
+    .upload-zone {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 54px;
+      padding: 0.75rem 0.95rem;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: border-color 160ms var(--ease-studio), background-color 160ms var(--ease-studio), transform 140ms var(--ease-studio);
+    }
+
+    .upload-zone:hover,
+    .upload-zone.is-dragover {
+      border-color: var(--accent);
+      background: var(--accent-tint);
+    }
+
+    .upload-zone:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .upload-zone:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .upload-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      display: grid;
+      place-items: center;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+
+    .upload-copy {
+      display: grid;
+      gap: 0.1rem;
+      min-width: 0;
+    }
+
+    .upload-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .upload-meta {
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .bg-actions {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+    }
+
+    .bg-actions.is-visible {
+      display: flex;
+    }
+
+    .bg-file-info {
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    /* Ratio preset grid (accessible radio cards) */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 400px) {
+      .preset-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .preset-option {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.15rem;
+      min-height: 54px;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition: border-color 150ms var(--ease-studio), background-color 150ms var(--ease-studio), transform 140ms var(--ease-studio);
+    }
+
+    .preset-option:hover {
+      border-color: var(--border-strong);
+    }
+
+    .preset-option:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .preset-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .preset-option.is-active {
+      border-color: var(--accent);
+      background: var(--accent-tint);
+    }
+
+    .preset-option:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .preset-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .preset-name {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .preset-ratio {
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      background: var(--bg-page);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .preset-option.is-active .preset-ratio {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .preset-dim {
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+    }
+
+    .preset-option.preset-wide {
+      grid-column: 1 / -1;
+    }
+
+    /* Color & slider rows */
+    .color-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 0.5rem;
+      align-items: end;
+    }
+
+    @media (max-width: 420px) {
+      .color-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .color-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 44px;
+      padding: 0.35rem 0.6rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+    }
+
+    .color-pill:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
     input[type="color"] {
-      width: 40px; height: 38px; border: none; border-radius: 8px; cursor: pointer; background: none;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
     }
-    input[type="range"] { width: 100%; }
-    .file-upload {
-      display: flex; align-items: center; justify-content: center;
-      border: 2px dashed #cbd5e1; border-radius: 12px; padding: 14px;
-      cursor: pointer; text-align: center; font-size: 14px; color: #475569;
-      background: #f1f5f9; transition: 0.2s;
+
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
     }
-    .file-upload:hover { border-color: var(--accent); color: var(--accent); }
-    .preview-box {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: #e2e8f0; border-radius: 12px; padding: 12px; min-height: 300px;
+
+    input[type="color"]::-webkit-color-swatch {
+      border: none;
+      border-radius: 5px;
     }
+
+    .hex-code {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      text-transform: uppercase;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 0.65rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-ui);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 150ms var(--ease-studio), background-color 150ms var(--ease-studio), transform 140ms var(--ease-studio);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-page);
+    }
+
+    .icon-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .icon-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .text-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      min-height: 36px;
+      padding: 0.25rem 0.5rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-ui);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 150ms var(--ease-studio), background-color 150ms var(--ease-studio);
+    }
+
+    .text-link-btn:hover {
+      color: var(--accent);
+      background: var(--accent-tint);
+    }
+
+    .text-link-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    @media (max-width: 480px) {
+      .sliders-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .mono-val {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-primary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 32px;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* Right column: Signature Element — Live Proofing Crop-Mark Artboard */
+    .proofing-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-surface);
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      overflow: hidden;
+    }
+
+    @media (min-width: 861px) {
+      .proofing-panel {
+        position: sticky;
+        top: 1.5rem;
+      }
+    }
+
+    .proof-ruler {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+    }
+
+    .proof-ruler-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .proof-ruler-right {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+    }
+
+    .ruler-pill {
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    /* Recessed matte proofing tray with 4 corner crop-marks */
+    .proof-mat {
+      position: relative;
+      padding: clamp(1.25rem, 3vw, 2.25rem);
+      background-color: var(--bg-mat);
+      display: grid;
+      place-items: center;
+      min-height: 360px;
+    }
+
+    .crop-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      max-width: 100%;
+    }
+
+    /* Four calibrated L-shaped print registration crop-marks */
+    .crop-mark {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      border-color: var(--ink-secondary);
+      border-style: solid;
+      border-width: 0;
+      opacity: 0.75;
+    }
+
+    .crop-tl {
+      top: 0;
+      left: 0;
+      border-top-width: 1.5px;
+      border-left-width: 1.5px;
+      border-color: var(--accent);
+      opacity: 1;
+    }
+
+    .crop-tr {
+      top: 0;
+      right: 0;
+      border-top-width: 1.5px;
+      border-right-width: 1.5px;
+    }
+
+    .crop-bl {
+      bottom: 0;
+      left: 0;
+      border-bottom-width: 1.5px;
+      border-left-width: 1.5px;
+    }
+
+    .crop-br {
+      bottom: 0;
+      right: 0;
+      border-bottom-width: 1.5px;
+      border-right-width: 1.5px;
+      border-color: var(--accent);
+      opacity: 1;
+    }
+
     canvas {
-      max-width: 100%; max-height: 55vh; border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15); background: #fff;
+      display: block;
+      max-width: 100%;
+      max-height: 58dvh;
+      height: auto;
+      border-radius: 4px;
+      box-shadow: var(--shadow-proof);
+      background: #ffffff;
+      transition: opacity 180ms var(--ease-studio);
     }
+
+    canvas.is-hidden {
+      display: none;
+    }
+
+    /* Real-shape loading skeleton (no spinner) */
+    .artboard-skeleton {
+      display: none;
+      width: min(100%, 480px);
+      aspect-ratio: 4 / 3;
+      border-radius: 4px;
+      background: #dcdce2;
+      border: 1px solid var(--border-strong);
+      padding: 1.5rem;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .artboard-skeleton.is-visible {
+      display: flex;
+    }
+
+    .skeleton-bar {
+      height: 28px;
+      width: 72%;
+      border-radius: 6px;
+      background: #c9c9d1;
+    }
+
+    .skeleton-bar.short {
+      width: 58%;
+    }
+
+    /* Actionable empty state inside proofing mat */
+    .empty-state {
+      display: none;
+      width: min(100%, 460px);
+      padding: 2rem 1.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      text-align: left;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-surface);
+    }
+
+    .empty-state.is-visible {
+      display: grid;
+    }
+
+    .empty-state h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      max-width: 44ch;
+    }
+
+    /* Export dock */
+    .export-dock {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .export-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .export-filename {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-primary);
+      overflow-wrap: anywhere;
+    }
+
+    .export-status {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      min-height: 1.2em;
+    }
+
     .btn-group {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
     }
-    button {
-      padding: 12px 16px; border: none; border-radius: 10px; font-size: 15px;
-      font-weight: 600; cursor: pointer; transition: 0.2s;
+
+    @media (max-width: 500px) {
+      .btn-group {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
-    .btn-jpg { background: var(--primary); color: #fff; }
-    .btn-png { background: var(--accent); color: #fff; }
-    button:active { transform: scale(0.98); }
+
+    .btn-export {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0.7rem 1rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      font-family: var(--font-ui);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-studio), transform 140ms var(--ease-studio), opacity 150ms var(--ease-studio);
+    }
+
+    .btn-export:active:not(:disabled) {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-export:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-export:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-jpg {
+      background: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    .btn-jpg:hover:not(:disabled) {
+      background: #27272a;
+    }
+
+    .btn-png {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-png:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-sample {
+      justify-self: start;
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border: 1px solid var(--ink-primary);
+      border-radius: var(--radius-md);
+      background: var(--ink-primary);
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-studio), transform 140ms var(--ease-studio);
+    }
+
+    .btn-sample:hover {
+      background: #27272a;
+    }
+
+    .btn-sample:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-sample:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* CSS-only subtle entrance & skeleton pulse strictly under prefers-reduced-motion */
+    @media (prefers-reduced-motion: no-preference) {
+      .stagger-1 {
+        animation: riseIn 260ms var(--ease-studio) both;
+      }
+
+      .stagger-2 {
+        animation: riseIn 320ms var(--ease-studio) 60ms both;
+      }
+
+      .artboard-skeleton.is-visible .skeleton-bar {
+        animation: pulseFade 1.4s ease-in-out infinite;
+      }
+
+      @keyframes riseIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @keyframes pulseFade {
+        0%,
+        100% {
+          opacity: 0.55;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="studio-shell">
+    <header class="masthead stagger-1">
+      <div class="masthead-title-wrap">
+        <span class="masthead-kicker">Xưởng canh bản ảnh số</span>
+        <h1>Tạo Ảnh Số Đẹp</h1>
+        <p class="masthead-sub">
+          Nhập danh sách số, chọn khung tỷ lệ mạng xã hội và xuất ảnh sắc nét ngay trên trình duyệt — không cần tải lên máy chủ.
+        </p>
+      </div>
+      <div class="masthead-spec" aria-live="polite">
+        <span class="spec-dot" aria-hidden="true"></span>
+        <span id="headerSpecText">1200 × 900 px (4:3)</span>
+      </div>
+    </header>
 
-<div class="app-container">
-  <!-- CỘT ĐIỀU KHIỂN -->
-  <div class="card">
-    <h2>1. Nhập nội dung & Ảnh nền</h2>
+    <main class="workbench">
+      <!-- CỘT TRÁI: BẢNG ĐIỀU KHIỂN -->
+      <section class="control-rail stagger-1" aria-label="Thiết lập nội dung và định dạng ảnh">
+        <!-- Phần 1: Nội dung & ảnh nền -->
+        <div class="control-section">
+          <div class="section-head">
+            <h2>Nội dung số &amp; Ảnh nền</h2>
+          </div>
 
-    <div class="form-group">
-      <label>Nhập danh sách số (cách nhau bằng dấu phẩy hoặc xuống dòng)</label>
-      <input type="text" id="textInput" value="0909.555.666, 0911.666.777" placeholder="VD: 0909.555.666, 0911.666.777" />
-    </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="textInput">Danh sách số hiển thị</label>
+              <span class="mono-val" id="lineCountBadge">2 dòng</span>
+            </div>
+            <textarea
+              id="textInput"
+              rows="2"
+              placeholder="VD: 0909.555.666, 0911.666.777"
+              aria-describedby="textHelp textError"
+            >0909.555.666, 0911.666.777</textarea>
+            <p class="field-helper" id="textHelp">
+              Tách nhiều dòng bằng dấu phẩy (<code>,</code>) hoặc bấm phím Enter. Cỡ chữ tự co vừa 86% chiều ngang khung ảnh.
+            </p>
+            <p class="field-error" id="textError" role="alert">
+              Vui lòng nhập ít nhất một dãy số trước khi xuất ảnh.
+            </p>
+          </div>
 
-    <div class="form-group">
-      <label>Chọn ảnh nền từ máy / iPhone</label>
-      <label class="file-upload" for="bgUpload">
-        📁 Chạm để chọn ảnh nền (JPG, PNG)
-      </label>
-      <input type="file" id="bgUpload" accept="image/*" style="display:none" />
-    </div>
+          <div class="field">
+            <span class="field-label" id="bgUploadLabel">Ảnh nền từ thiết bị</span>
+            <div class="upload-zone" id="uploadZone">
+              <div class="upload-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+              </div>
+              <div class="upload-copy">
+                <span class="upload-title" id="uploadTitle">Chọn hoặc kéo thả ảnh nền (JPG, PNG, WebP)</span>
+                <span class="upload-meta" id="uploadMeta">Đang dùng nền vàng hướng tâm mặc định</span>
+              </div>
+              <input
+                type="file"
+                id="bgUpload"
+                accept="image/*"
+                aria-labelledby="bgUploadLabel"
+                aria-describedby="bgError"
+              />
+            </div>
 
-    <div class="form-group">
-      <label>Kích thước chuẩn Mạng Xã Hội</label>
-      <select id="sizePreset">
-        <option value="1200x900">Facebook / Zalo Post ngang (1200 × 900 - Tỷ lệ 4:3)</option>
-        <option value="1080x1080">Vuông Instagram / Facebook (1080 × 1080 - Tỷ lệ 1:1)</option>
-        <option value="1080x1350">Facebook / IG Dọc chuẩn (1080 × 1350 - Tỷ lệ 4:5)</option>
-        <option value="1080x1920">Story / Reels / TikTok (1080 × 1920 - Tỷ lệ 9:16)</option>
-        <option value="900x600">Banner Web / Tỷ lệ vàng (900 × 600 - Tỷ lệ 3:2)</option>
-      </select>
-    </div>
-
-    <div class="row-2 form-group">
-      <div>
-        <label>Màu chữ dòng 1</label>
-        <div class="color-row">
-          <input type="color" id="color1" value="#0D1B8E" />
-          <span style="font-size:13px">Xanh đậm</span>
+            <div class="bg-actions" id="bgActions">
+              <span class="bg-file-info" id="bgFileInfo"></span>
+              <button type="button" class="text-link-btn" id="resetBgBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                Dùng nền mặc định
+              </button>
+            </div>
+            <p class="field-error" id="bgError" role="alert"></p>
+          </div>
         </div>
-      </div>
-      <div>
-        <label>Màu chữ dòng 2</label>
-        <div class="color-row">
-          <input type="color" id="color2" value="#EE2E31" />
-          <span style="font-size:13px">Đỏ tươi</span>
-        </div>
-      </div>
-    </div>
 
-    <div class="row-2 form-group">
-      <div>
-        <label>Cỡ chữ (<span id="fontSizeVal">100</span>%)</label>
-        <input type="range" id="fontSize" min="50" max="150" value="100" />
-      </div>
-      <div>
-        <label>Khoảng cách 2 dòng (<span id="gapVal">32</span>%)</label>
-        <input type="range" id="lineGap" min="15" max="55" value="32" />
-      </div>
-    </div>
+        <!-- Phần 2: Khung tỷ lệ mạng xã hội -->
+        <div class="control-section">
+          <div class="section-head">
+            <h2>Khung tỷ lệ Mạng Xã Hội</h2>
+          </div>
+
+          <div class="preset-grid" role="radiogroup" aria-label="Kích thước chuẩn mạng xã hội" id="presetGroup">
+            <label class="preset-option is-active" data-ratio="4:3">
+              <input type="radio" name="sizePreset" value="1200x900" checked />
+              <div class="preset-top">
+                <span class="preset-name">Facebook / Zalo</span>
+                <span class="preset-ratio">4:3</span>
+              </div>
+              <span class="preset-dim">1200 × 900 px</span>
+            </label>
+
+            <label class="preset-option" data-ratio="1:1">
+              <input type="radio" name="sizePreset" value="1080x1080" />
+              <div class="preset-top">
+                <span class="preset-name">Vuông IG / FB</span>
+                <span class="preset-ratio">1:1</span>
+              </div>
+              <span class="preset-dim">1080 × 1080 px</span>
+            </label>
+
+            <label class="preset-option" data-ratio="4:5">
+              <input type="radio" name="sizePreset" value="1080x1350" />
+              <div class="preset-top">
+                <span class="preset-name">Bài dọc chuẩn</span>
+                <span class="preset-ratio">4:5</span>
+              </div>
+              <span class="preset-dim">1080 × 1350 px</span>
+            </label>
+
+            <label class="preset-option" data-ratio="9:16">
+              <input type="radio" name="sizePreset" value="1080x1920" />
+              <div class="preset-top">
+                <span class="preset-name">Story / TikTok</span>
+                <span class="preset-ratio">9:16</span>
+              </div>
+              <span class="preset-dim">1080 × 1920 px</span>
+            </label>
+
+            <label class="preset-option preset-wide" data-ratio="3:2">
+              <input type="radio" name="sizePreset" value="900x600" />
+              <div class="preset-top">
+                <span class="preset-name">Banner Web / Tỷ lệ vàng</span>
+                <span class="preset-ratio">3:2</span>
+              </div>
+              <span class="preset-dim">900 × 600 px</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Phần 3: Màu sắc & Bố cục chữ -->
+        <div class="control-section">
+          <div class="section-head">
+            <h2>Màu sắc &amp; Căn chỉnh chữ</h2>
+            <button type="button" class="text-link-btn" id="resetStyleBtn">Mặc định</button>
+          </div>
+
+          <div class="color-grid">
+            <div class="field">
+              <label for="color1">Màu dòng lẻ (1, 3...)</label>
+              <div class="color-pill">
+                <input type="color" id="color1" value="#0D1B8E" />
+                <span class="hex-code" id="hex1">#0D1B8E</span>
+              </div>
+            </div>
+
+            <button type="button" class="icon-btn" id="swapColorsBtn" title="Đảo màu hai dòng" aria-label="Đảo màu giữa dòng 1 và dòng 2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m16 3 4 4-4 4" />
+                <path d="M20 7H4" />
+                <path d="m8 21-4-4 4-4" />
+                <path d="M4 17h16" />
+              </svg>
+            </button>
+
+            <div class="field">
+              <label for="color2">Màu dòng chẵn (2, 4...)</label>
+              <div class="color-pill">
+                <input type="color" id="color2" value="#EE2E31" />
+                <span class="hex-code" id="hex2">#EE2E31</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sliders-grid">
+            <div class="field">
+              <div class="field-label-row">
+                <label for="fontSize">Cỡ chữ</label>
+                <span class="mono-val"><span id="fontSizeVal">100</span>%</span>
+              </div>
+              <input type="range" id="fontSize" min="50" max="150" value="100" />
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label for="lineGap">Khoảng cách dòng</label>
+                <span class="mono-val"><span id="gapVal">32</span>%</span>
+              </div>
+              <input type="range" id="lineGap" min="15" max="55" value="32" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CỘT PHẢI: SIGNATURE ELEMENT — KHUNG KIỂM BẢN IN CÓ DẤU CẮT GÓC -->
+      <section class="proofing-panel stagger-2" aria-label="Khung kiểm bản xem trước và xuất tệp">
+        <div class="proof-ruler">
+          <div class="proof-ruler-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2v14a2 2 0 0 0 2 2h14" />
+              <path d="M18 22V8a2 2 0 0 0-2-2H2" />
+            </svg>
+            <span>Bản kiểm trực tiếp</span>
+          </div>
+          <div class="proof-ruler-right">
+            <span class="ruler-pill" id="rulerDimensions">1200 × 900 px</span>
+            <span class="ruler-pill" id="rulerRatio">4:3</span>
+            <span id="rulerSource">Nền mặc định</span>
+          </div>
+        </div>
+
+        <div class="proof-mat">
+          <div class="crop-stage" id="cropStage">
+            <span class="crop-mark crop-tl" aria-hidden="true"></span>
+            <span class="crop-mark crop-tr" aria-hidden="true"></span>
+            <span class="crop-mark crop-bl" aria-hidden="true"></span>
+            <span class="crop-mark crop-br" aria-hidden="true"></span>
+
+            <!-- Loading skeleton với đúng tỷ lệ bản vẽ -->
+            <div class="artboard-skeleton is-visible" id="loadingSkeleton" aria-label="Đang nạp phông chữ vẽ bản xem trước">
+              <div class="skeleton-bar"></div>
+              <div class="skeleton-bar short"></div>
+            </div>
+
+            <!-- Empty state khi xóa hết số -->
+            <div class="empty-state" id="emptyState" role="status">
+              <h3>Chưa có dãy số để vẽ bản xem trước</h3>
+              <p>
+                Nhập một hoặc nhiều dãy số ở ô <strong>Danh sách số hiển thị</strong> bên trái (ngăn cách bằng dấu phẩy hoặc xuống dòng), hoặc nạp nhanh bộ số mẫu bên dưới.
+              </p>
+              <button type="button" class="btn-sample" id="fillSampleBtn">Nạp bộ số mẫu</button>
+            </div>
+
+            <canvas id="canvas" class="is-hidden" aria-label="Ảnh xem trước số đẹp"></canvas>
+          </div>
+        </div>
+
+        <div class="export-dock">
+          <div class="export-meta-row">
+            <span>Tên tệp dự kiến: <strong class="export-filename" id="exportFilenamePreview">0909555666-1200x900.{jpg|png}</strong></span>
+            <span class="export-status" id="exportStatus" role="status" aria-live="polite"></span>
+          </div>
+
+          <div class="btn-group">
+            <button type="button" class="btn-export btn-jpg" id="btnJpg">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Tải ảnh JPG (Nhẹ)</span>
+            </button>
+
+            <button type="button" class="btn-export btn-png" id="btnPng">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Tải ảnh PNG (Nét căng)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
-  <!-- CỘT XEM TRƯỚC & XUẤT FILE -->
-  <div class="card">
-    <h2>2. Xem trước & Xuất ảnh</h2>
-    <div class="preview-box">
-      <canvas id="canvas"></canvas>
-    </div>
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
 
-    <div class="btn-group">
-      <button class="btn-jpg" onclick="downloadImage('jpeg')">⬇️ Tải ảnh JPG (Nhẹ)</button>
-      <button class="btn-png" onclick="downloadImage('png')">⬇️ Tải ảnh PNG (Nét căng)</button>
-    </div>
-  </div>
-</div>
+    const textInput = document.getElementById("textInput");
+    const textError = document.getElementById("textError");
+    const lineCountBadge = document.getElementById("lineCountBadge");
+    const bgUpload = document.getElementById("bgUpload");
+    const uploadZone = document.getElementById("uploadZone");
+    const uploadTitle = document.getElementById("uploadTitle");
+    const uploadMeta = document.getElementById("uploadMeta");
+    const bgActions = document.getElementById("bgActions");
+    const bgFileInfo = document.getElementById("bgFileInfo");
+    const bgError = document.getElementById("bgError");
+    const resetBgBtn = document.getElementById("resetBgBtn");
+    const presetRadios = Array.from(document.querySelectorAll('input[name="sizePreset"]'));
+    const color1 = document.getElementById("color1");
+    const color2 = document.getElementById("color2");
+    const hex1 = document.getElementById("hex1");
+    const hex2 = document.getElementById("hex2");
+    const swapColorsBtn = document.getElementById("swapColorsBtn");
+    const resetStyleBtn = document.getElementById("resetStyleBtn");
+    const fontSizeInput = document.getElementById("fontSize");
+    const lineGapInput = document.getElementById("lineGap");
+    const fontSizeVal = document.getElementById("fontSizeVal");
+    const gapVal = document.getElementById("gapVal");
 
-<script>
-  const canvas = document.getElementById('canvas');
-  const ctx = canvas.getContext('2d');
+    const headerSpecText = document.getElementById("headerSpecText");
+    const rulerDimensions = document.getElementById("rulerDimensions");
+    const rulerRatio = document.getElementById("rulerRatio");
+    const rulerSource = document.getElementById("rulerSource");
+    const loadingSkeleton = document.getElementById("loadingSkeleton");
+    const emptyState = document.getElementById("emptyState");
+    const fillSampleBtn = document.getElementById("fillSampleBtn");
+    const exportFilenamePreview = document.getElementById("exportFilenamePreview");
+    const exportStatus = document.getElementById("exportStatus");
+    const btnJpg = document.getElementById("btnJpg");
+    const btnPng = document.getElementById("btnPng");
 
-  const textInput = document.getElementById('textInput');
-  const bgUpload = document.getElementById('bgUpload');
-  const sizePreset = document.getElementById('sizePreset');
-  const color1 = document.getElementById('color1');
-  const color2 = document.getElementById('color2');
-  const fontSizeInput = document.getElementById('fontSize');
-  const lineGapInput = document.getElementById('lineGap');
+    let bgImage = null;
+    let bgFileName = "";
+    let fontsReady = false;
+    let statusTimer = null;
 
-  let bgImage = null;
-
-  // Tạo nền vàng mặc định giống ảnh mẫu nếu chưa tải ảnh lên
-  function drawDefaultBackground(w, h) {
-    const grad = ctx.createRadialGradient(w/2, h/2, w*0.1, w/2, h/2, w*0.75);
-    grad.addColorStop(0, '#FFD41F');
-    grad.addColorStop(1, '#E09F00');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-  }
-
-  // Hàm cắt ảnh nền theo chế độ Cover (không méo hình)
-  function drawImageCover(img, w, h) {
-    const imgRatio = img.width / img.height;
-    const canvasRatio = w / h;
-    let drawW, drawH, offsetX, offsetY;
-
-    if (imgRatio > canvasRatio) {
-      drawH = h;
-      drawW = h * imgRatio;
-      offsetX = (w - drawW) / 2;
-      offsetY = 0;
-    } else {
-      drawW = w;
-      drawH = w / imgRatio;
-      offsetX = 0;
-      offsetY = (h - drawH) / 2;
-    }
-    ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
-  }
-
-  // Vẽ chữ có viền trắng dày + đổ bóng giống ảnh mẫu
-  function drawOutlinedText(text, x, y, fontSize, fillColor) {
-    ctx.save();
-    ctx.font = `900 ${fontSize}px 'Nunito', sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.lineJoin = 'round';
-    ctx.miterLimit = 2;
-
-    // Bóng đổ nhẹ sau viền trắng
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.28)';
-    ctx.shadowBlur = fontSize * 0.08;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = fontSize * 0.04;
-
-    // Viền trắng dày bên ngoài
-    ctx.lineWidth = fontSize * 0.14;
-    ctx.strokeStyle = '#FFFFFF';
-    ctx.strokeText(text, x, y);
-
-    // Tắt shadow trước khi đổ màu ruột chữ
-    ctx.shadowColor = 'transparent';
-    ctx.fillStyle = fillColor;
-    ctx.fillText(text, x, y);
-    ctx.restore();
-  }
-
-  function render() {
-    const [w, h] = sizePreset.value.split('x').map(Number);
-    canvas.width = w;
-    canvas.height = h;
-
-    // 1. Vẽ nền
-    if (bgImage) {
-      drawImageCover(bgImage, w, h);
-    } else {
-      drawDefaultBackground(w, h);
+    function getSelectedPreset() {
+      const checked = presetRadios.find((r) => r.checked) || presetRadios[0];
+      const label = checked.closest(".preset-option");
+      const ratio = label ? label.dataset.ratio : "4:3";
+      const [w, h] = checked.value.split("x").map(Number);
+      return { value: checked.value, w, h, ratio };
     }
 
-    // 2. Tách chuỗi văn bản theo dấu phẩy hoặc xuống dòng
-    const lines = textInput.value
-      .split(/[,|\n]+/)
-      .map(s => s.trim())
-      .filter(Boolean);
-
-    if (lines.length === 0) return;
-
-    // 3. Tự động tính cỡ chữ vừa khung ngang (chiếm tối đa 86% chiều rộng)
-    const scaleFactor = Number(fontSizeInput.value) / 100;
-    let baseFontSize = Math.floor(w * 0.135 * scaleFactor);
-
-    ctx.font = `900 ${baseFontSize}px 'Nunito', sans-serif`;
-    const longestLine = lines.reduce((a, b) => a.length > b.length ? a : b, '');
-    const measuredWidth = ctx.measureText(longestLine).width;
-    const maxAllowedWidth = w * 0.86;
-
-    if (measuredWidth > maxAllowedWidth) {
-      baseFontSize = Math.floor(baseFontSize * (maxAllowedWidth / measuredWidth));
+    function parseLines() {
+      return textInput.value
+        .split(/[,|\n]+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
     }
 
-    // 4. Căn tọa độ Y cân đối ở tâm ảnh
-    const gap = h * (Number(lineGapInput.value) / 100);
-    const centerX = w / 2;
-    const centerY = h / 2;
+    function getBaseFileName() {
+      const preset = getSelectedPreset();
+      const firstLine = parseLines()[0] || "";
+      const firstNum = firstLine.replace(/[^0-9]/g, "") || "anh-so";
+      return `${firstNum}-${preset.value}`;
+    }
 
-    if (lines.length === 1) {
-      drawOutlinedText(lines[0], centerX, centerY, baseFontSize, color1.value);
-    } else {
-      // Hỗ trợ 2 dòng chính (hoặc nhiều dòng tự giãn đều)
-      const totalHeight = gap * (lines.length - 1);
-      const startY = centerY - totalHeight / 2;
-      lines.forEach((line, idx) => {
-        const fill = idx % 2 === 0 ? color1.value : color2.value;
-        drawOutlinedText(line, centerX, startY + idx * gap, baseFontSize, fill);
+    function updateMetadataUI() {
+      const preset = getSelectedPreset();
+      const lines = parseLines();
+
+      headerSpecText.textContent = `${preset.w} × ${preset.h} px (${preset.ratio})`;
+      rulerDimensions.textContent = `${preset.w} × ${preset.h} px`;
+      rulerRatio.textContent = preset.ratio;
+      rulerSource.textContent = bgImage ? `Ảnh nền: ${bgFileName}` : "Nền mặc định";
+      lineCountBadge.textContent = `${lines.length} dòng`;
+      hex1.textContent = color1.value.toUpperCase();
+      hex2.textContent = color2.value.toUpperCase();
+      fontSizeVal.textContent = fontSizeInput.value;
+      gapVal.textContent = lineGapInput.value;
+      exportFilenamePreview.textContent = `${getBaseFileName()}.{jpg|png}`;
+
+      presetRadios.forEach((radio) => {
+        const card = radio.closest(".preset-option");
+        if (card) card.classList.toggle("is-active", radio.checked);
       });
     }
-  }
 
-  // Xử lý tải ảnh nền
-  bgUpload.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const img = new Image();
-      img.onload = () => {
-        bgImage = img;
-        render();
+    // Nền vàng hướng tâm mặc định khi chưa chọn ảnh nền
+    function drawDefaultBackground(w, h) {
+      const grad = ctx.createRadialGradient(w / 2, h / 2, w * 0.1, w / 2, h / 2, w * 0.75);
+      grad.addColorStop(0, "#FFD41F");
+      grad.addColorStop(1, "#E09F00");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    // Cắt ảnh nền theo chế độ Cover (không méo hình)
+    function drawImageCover(img, w, h) {
+      const imgRatio = img.width / img.height;
+      const canvasRatio = w / h;
+      let drawW, drawH, offsetX, offsetY;
+
+      if (imgRatio > canvasRatio) {
+        drawH = h;
+        drawW = h * imgRatio;
+        offsetX = (w - drawW) / 2;
+        offsetY = 0;
+      } else {
+        drawW = w;
+        drawH = w / imgRatio;
+        offsetX = 0;
+        offsetY = (h - drawH) / 2;
+      }
+      ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+    }
+
+    // Vẽ chữ bo tròn có viền trắng dày + bóng đổ nhẹ
+    function drawOutlinedText(text, x, y, fontSize, fillColor) {
+      ctx.save();
+      ctx.font = `900 ${fontSize}px 'Nunito', sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.lineJoin = "round";
+      ctx.miterLimit = 2;
+
+      ctx.shadowColor = "rgba(24, 24, 27, 0.28)";
+      ctx.shadowBlur = fontSize * 0.08;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = fontSize * 0.04;
+
+      ctx.lineWidth = fontSize * 0.14;
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.strokeText(text, x, y);
+
+      ctx.shadowColor = "transparent";
+      ctx.fillStyle = fillColor;
+      ctx.fillText(text, x, y);
+      ctx.restore();
+    }
+
+    function render() {
+      updateMetadataUI();
+
+      if (!fontsReady) return;
+
+      loadingSkeleton.classList.remove("is-visible");
+      const lines = parseLines();
+      const hasLines = lines.length > 0;
+
+      btnJpg.disabled = !hasLines;
+      btnPng.disabled = !hasLines;
+
+      if (!hasLines) {
+        canvas.classList.add("is-hidden");
+        emptyState.classList.add("is-visible");
+        return;
+      }
+
+      textError.classList.remove("is-visible");
+      emptyState.classList.remove("is-visible");
+      canvas.classList.remove("is-hidden");
+
+      const { w, h } = getSelectedPreset();
+      canvas.width = w;
+      canvas.height = h;
+
+      if (bgImage) {
+        drawImageCover(bgImage, w, h);
+      } else {
+        drawDefaultBackground(w, h);
+      }
+
+      const scaleFactor = Number(fontSizeInput.value) / 100;
+      let baseFontSize = Math.floor(w * 0.135 * scaleFactor);
+
+      ctx.font = `900 ${baseFontSize}px 'Nunito', sans-serif`;
+      const longestLine = lines.reduce((a, b) => (a.length > b.length ? a : b), "");
+      const measuredWidth = ctx.measureText(longestLine).width;
+      const maxAllowedWidth = w * 0.86;
+
+      if (measuredWidth > maxAllowedWidth) {
+        baseFontSize = Math.floor(baseFontSize * (maxAllowedWidth / measuredWidth));
+      }
+
+      const gap = h * (Number(lineGapInput.value) / 100);
+      const centerX = w / 2;
+      const centerY = h / 2;
+
+      if (lines.length === 1) {
+        drawOutlinedText(lines[0], centerX, centerY, baseFontSize, color1.value);
+      } else {
+        const totalHeight = gap * (lines.length - 1);
+        const startY = centerY - totalHeight / 2;
+        lines.forEach((line, idx) => {
+          const fill = idx % 2 === 0 ? color1.value : color2.value;
+          drawOutlinedText(line, centerX, startY + idx * gap, baseFontSize, fill);
+        });
+      }
+    }
+
+    function showBgError(message) {
+      bgError.textContent = message;
+      bgError.classList.toggle("is-visible", Boolean(message));
+    }
+
+    function handleBackgroundFile(file) {
+      showBgError("");
+      if (!file) return;
+
+      if (!file.type || !file.type.startsWith("image/")) {
+        showBgError("Tệp vừa chọn không phải hình ảnh hợp lệ (chỉ hỗ trợ JPG, PNG, WebP).");
+        bgUpload.value = "";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onerror = () => {
+        showBgError("Không đọc được tệp ảnh từ thiết bị. Vui lòng thử lại.");
       };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onerror = () => {
+          showBgError("Tệp ảnh bị lỗi định dạng và không thể hiển thị.");
+        };
+        img.onload = () => {
+          bgImage = img;
+          bgFileName = file.name;
+          uploadTitle.textContent = "Đổi ảnh nền khác";
+          uploadMeta.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
+          bgFileInfo.textContent = `${file.name} (${img.naturalWidth}×${img.naturalHeight})`;
+          bgActions.classList.add("is-visible");
+          render();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
-  // Lắng nghe thay đổi thông số
-  [textInput, sizePreset, color1, color2, fontSizeInput, lineGapInput].forEach(el => {
-    el.addEventListener('input', () => {
-      document.getElementById('fontSizeVal').textContent = fontSizeInput.value;
-      document.getElementById('gapVal').textContent = lineGapInput.value;
+    bgUpload.addEventListener("change", (e) => {
+      handleBackgroundFile(e.target.files[0]);
+    });
+
+    ["dragenter", "dragover"].forEach((evt) => {
+      uploadZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        uploadZone.classList.add("is-dragover");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((evt) => {
+      uploadZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        uploadZone.classList.remove("is-dragover");
+      });
+    });
+
+    uploadZone.addEventListener("drop", (e) => {
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handleBackgroundFile(file);
+    });
+
+    resetBgBtn.addEventListener("click", () => {
+      bgImage = null;
+      bgFileName = "";
+      bgUpload.value = "";
+      uploadTitle.textContent = "Chọn hoặc kéo thả ảnh nền (JPG, PNG, WebP)";
+      uploadMeta.textContent = "Đang dùng nền vàng hướng tâm mặc định";
+      bgActions.classList.remove("is-visible");
+      showBgError("");
       render();
     });
-  });
 
-  // Xuất file JPG / PNG
-  function downloadImage(format) {
-    const mimeType = format === 'jpeg' ? 'image/jpeg' : 'image/png';
-    const quality = format === 'jpeg' ? 0.92 : 1.0;
-    const dataUrl = canvas.toDataURL(mimeType, quality);
+    swapColorsBtn.addEventListener("click", () => {
+      const temp = color1.value;
+      color1.value = color2.value;
+      color2.value = temp;
+      render();
+    });
 
-    const firstNum = textInput.value.split(/[,|\n]+/)[0].trim().replace(/[^0-9]/g, '') || 'anh-so';
-    const link = document.createElement('a');
-    link.download = `${firstNum}-${sizePreset.value}.${format === 'jpeg' ? 'jpg' : 'png'}`;
-    link.href = dataUrl;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }
+    resetStyleBtn.addEventListener("click", () => {
+      color1.value = "#0D1B8E";
+      color2.value = "#EE2E31";
+      fontSizeInput.value = "100";
+      lineGapInput.value = "32";
+      render();
+    });
 
-  // Đợi tải xong font rồi vẽ lần đầu
-  document.fonts.ready.then(() => render());
-</script>
+    fillSampleBtn.addEventListener("click", () => {
+      textInput.value = "0909.555.666, 0911.666.777";
+      textInput.focus();
+      render();
+    });
+
+    [textInput, color1, color2, fontSizeInput, lineGapInput].forEach((el) => {
+      el.addEventListener("input", render);
+    });
+
+    presetRadios.forEach((radio) => {
+      radio.addEventListener("change", render);
+    });
+
+    function downloadImage(format) {
+      if (parseLines().length === 0) {
+        textError.classList.add("is-visible");
+        textInput.focus();
+        return;
+      }
+
+      const mimeType = format === "jpeg" ? "image/jpeg" : "image/png";
+      const quality = format === "jpeg" ? 0.92 : 1.0;
+      const ext = format === "jpeg" ? "jpg" : "png";
+      const filename = `${getBaseFileName()}.${ext}`;
+      const dataUrl = canvas.toDataURL(mimeType, quality);
+
+      const link = document.createElement("a");
+      link.download = filename;
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      clearTimeout(statusTimer);
+      exportStatus.textContent = `Đã xuất ${filename}`;
+      statusTimer = setTimeout(() => {
+        exportStatus.textContent = "";
+      }, 3500);
+    }
+
+    btnJpg.addEventListener("click", () => downloadImage("jpeg"));
+    btnPng.addEventListener("click", () => downloadImage("png"));
+
+    // Nạp xong phông chữ rồi vẽ lần đầu, giữ fallback nếu mạng chậm
+    Promise.race([
+      document.fonts.ready,
+      new Promise((resolve) => setTimeout(resolve, 1800))
+    ]).then(() => {
+      fontsReady = true;
+      render();
+    });
+  </script>
 </body>
 </html>
